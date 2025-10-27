@@ -1,0 +1,35 @@
+ALGORITHM Distinct Numbers
+VAR
+    t : ARRAY_OF INTEGER[] :[3, 7, 1, 9];
+    d : ARRAY_OF INTEGER[] :[3, 2, 1, 9, 4];
+    i: INTEGER;
+    x: INTEGER;
+    Sum: INTEGER: := 0
+    test : BOOLEAN 
+    
+BEGIN
+FOR x FROM 0 TO d.length STEP 1  DO
+     test=false
+    FOR i FROM 0 TO t.length STEP 1  DO
+        IF (t[i] = d[x]) THEN
+            test=true
+        END_IF
+    END_FOR
+    IF (test = false) THEN
+    Sum = Sum + d[x]
+    END_IF
+END_FOR
+
+FOR x FROM 0 TO t.length STEP 1  DO
+     test=false
+    FOR i FROM 0 TO d.length STEP 1  DO
+        IF (d[i] = t[x]) THEN
+            test=true
+        END_IF
+    END_FOR
+    IF (test = false) THEN
+    Sum = Sum + t[x]
+    END_IF
+END_FOR
+
+END
